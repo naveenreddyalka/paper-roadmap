@@ -18,6 +18,8 @@
     --neeti: #1a3654;
     --telivi: #3c4c22;
     --ok: #2c4a32;
+    --review: #6b4a1a;
+    --review-bg: rgba(107, 74, 26, 0.08);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -68,6 +70,39 @@
   }
   nav.jump a { text-decoration: none; border-bottom: 1px solid var(--line); }
   nav.jump a:hover { border-bottom-color: var(--ink); }
+  .review-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 14px 0 4px;
+    padding: 10px 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .review-bar strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .review-bar button {
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .review-bar button:hover { background: var(--paper-2); }
+  .review-bar .count {
+    color: var(--review);
+  }
   .order {
     display: grid;
     grid-template-columns: 140px 1fr;
@@ -155,9 +190,98 @@
   }
   label.step input { margin-top: 6px; accent-color: var(--ink); }
   label.step.done span { color: var(--muted); text-decoration: line-through; }
+  label.step.suggested {
+    border-left: 2px solid var(--review);
+    padding-left: 10px;
+    margin-left: -12px;
+    background: transparent;
+  }
+  label.step.suggested .suggest-tag {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--review);
+    border: 1px solid var(--review);
+    padding: 1px 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    text-decoration: none;
+  }
+  body:not(.reviews-on) label.step.suggested { display: none; }
   .note {
     font-size: 15px;
     color: var(--muted);
+  }
+  mark.review-hl {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  body.reviews-on mark.review-hl {
+    background: linear-gradient(transparent 55%, rgba(140, 47, 22, 0.18) 55%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  body.reviews-on mark.review-hl.hl-neeti {
+    background: linear-gradient(transparent 55%, rgba(26, 54, 84, 0.18) 55%);
+  }
+  body.reviews-on mark.review-hl.hl-telivi {
+    background: linear-gradient(transparent 55%, rgba(60, 76, 34, 0.22) 55%);
+  }
+  body.reviews-on mark.review-hl.hl-cal {
+    background: linear-gradient(transparent 55%, rgba(107, 74, 26, 0.2) 55%);
+  }
+  .review-note {
+    display: none;
+    list-style: none;
+    margin: 10px 0 6px;
+    padding: 12px 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--review);
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  li > .review-note { margin-left: -1.1rem; }
+  body.reviews-on .review-note { display: block; }
+  .review-note .badge {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--review);
+    border: 1px solid var(--review);
+    padding: 2px 7px;
+    margin: 0 0 8px;
+  }
+  .review-note.badge-fix .badge { color: var(--daari); border-color: var(--daari); }
+  .review-note.badge-baseline .badge { color: var(--neeti); border-color: var(--neeti); }
+  .review-note.badge-edit .badge { color: var(--telivi); border-color: var(--telivi); }
+  .review-note.badge-thought .badge { color: var(--review); border-color: var(--review); }
+  .review-note p { margin: 0 0 8px; color: var(--ink); }
+  .review-note p:last-child { margin-bottom: 0; }
+  .review-note .suggested {
+    margin: 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .review-note .suggested strong {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .review-note.section-note {
+    margin-top: 14px;
   }
   footer.colophon {
     margin-top: 56px;
@@ -171,15 +295,17 @@
   @media (max-width: 700px) {
     .order { grid-template-columns: 1fr; gap: 4px; }
     .when { white-space: normal; }
+    .review-bar { align-items: flex-start; }
   }
   @media print {
     body { background: white; }
-    nav.jump { display: none; }
+    nav.jump, .review-bar { display: none; }
     a { text-decoration: none; }
+    body.reviews-on .review-note { break-inside: avoid; }
   }
 </style>
 </head>
-<body>
+<body class="reviews-on">
 <div class="wrap">
   <header class="mast">
     <p class="kicker">Naveen Reddy Alka · 16 December 2026 · working plan</p>
@@ -194,6 +320,10 @@
       <a href="#rules">Rules</a>
       <a href="#checks">Checklist</a>
     </nav>
+    <div class="review-bar" role="region" aria-label="Review annotations">
+      <span><strong>Review</strong> · <span class="count" id="review-count">8 open notes</span></span>
+      <button type="button" id="review-toggle" aria-pressed="true">Hide review</button>
+    </div>
   </header>
 
   <section id="order" class="order">
@@ -213,10 +343,31 @@
     <p>The product is not the paper. FrugalGPT, RouteLLM, and the 2025 plan-caching paper already own “cheap model first” and “semantic cache can be wrong on agents.” The current bench is 20 prompts on one laptop and about $0.03 of avoided spend. That stays in the README.</p>
     <h3>What has to exist before a sentence of the paper</h3>
     <ul class="plain">
-      <li>A trace of coding-agent turns, in the thousands, from Cursor or Claude Code through Daari. Not the golden-prompt list.</li>
-      <li>False-hit rate beside hit rate, per category.</li>
+      <li>
+        <mark class="review-hl" id="hl-daari-trace">A trace of coding-agent turns, in the thousands, from Cursor or Claude Code through Daari.</mark> Not the golden-prompt list.
+        <aside class="review-note badge-fix" data-review="2" aria-label="Review note: FIX">
+          <span class="badge">Fix</span>
+          <p>Real coding sessions on private or work repos contain proprietary code and cannot be published, which hurts EuroMLSys reproducibility and blocks the JOSS follow-up. Multi-turn coding agents also have shifting context windows, so reviewers will ask what is actually cached (whole prompt, sub-query, tool call, or prefix) and whether hits are just retries.</p>
+          <p class="suggested"><strong>Suggested edit</strong> Restrict trace collection to public repos (e.g., Daari itself, Neeti, or public OSS issues) so the trace can be released cleanly, and define the exact cache unit and deduplication of retries in the claim.</p>
+        </aside>
+      </li>
+      <li>
+        <mark class="review-hl" id="hl-daari-falsehit">False-hit rate beside hit rate, per category.</mark>
+        <aside class="review-note badge-thought" data-review="1" aria-label="Review note: NEEDS THOUGHT">
+          <span class="badge">Needs thought</span>
+          <p>How are thousands of real coding-agent cache hits labeled as “wrong” vs. “right” before Jan 17? Hand-labeling thousands of turns won’t fit in 4.5 weeks over the holidays, and using the same local shadow model as the ground-truth oracle is circular.</p>
+          <p class="suggested"><strong>Suggested edit</strong> Add an explicit labeling protocol before collecting data: either pair real traces with an executable suite (failing tests objectively mark a bad hit) or run a stratified manual audit (200–300 sampled hits with a written rubric) to calibrate a stronger frontier judge and report inter-rater agreement.</p>
+        </aside>
+      </li>
       <li>The same traffic with the shadow loop off and on. Shadow loop means: after a cache hit, sometimes run the local model in the background, and raise the similarity bar when the answers disagree.</li>
-      <li>Dollars, counted against “serve every cache hit” and against “send everything to the frontier.”</li>
+      <li>
+        <mark class="review-hl" id="hl-daari-dollars">Dollars, counted against “serve every cache hit” and against “send everything to the frontier.”</mark>
+        <aside class="review-note badge-baseline" data-review="3" aria-label="Review note: MISSING BASELINE">
+          <span class="badge">Missing baseline</span>
+          <p>Reviewers will ask why an adaptive shadow loop is needed instead of just raising a static cosine similarity threshold. Dollars alone also miss local compute/latency overhead (CPU/GPU/RAM contention on the laptop while coding).</p>
+          <p class="suggested"><strong>Suggested edit</strong> Add a <strong>tuned static-threshold baseline</strong> and report <strong>local compute/latency overhead</strong> alongside dollar savings.</p>
+        </aside>
+      </li>
       <li>The cases where the loop fails. A paper that only shows the win will be rejected.</li>
     </ul>
     <h3>Where it goes</h3>
@@ -224,12 +375,12 @@
       <thead><tr><th>Place</th><th>When</th><th>Fit</th></tr></thead>
       <tbody>
         <tr>
-          <td><a href="https://arxiv.org/">arXiv</a> <span class="note">cs.LG or cs.SE</span></td>
-          <td class="when">First week of February 2027</td>
+          <td><mark class="review-hl" id="hl-daari-arxiv"><a href="https://arxiv.org/">arXiv</a> <span class="note">cs.LG or cs.SE</span></mark></td>
+          <td class="when"><mark class="review-hl">First week of February 2027</mark></td>
           <td>The preprint. Needs an endorser. Affiliation: Independent. Daari is your project, so Credit Karma stays off the byline unless you decide otherwise.</td>
         </tr>
         <tr>
-          <td><a href="https://euromlsys.eu/">EuroMLSys 2027</a></td>
+          <td><mark class="review-hl" id="hl-daari-euro"><a href="https://euromlsys.eu/">EuroMLSys 2027</a></mark></td>
           <td class="when">Deadline expected early February. Workshop 19 April 2027, Rabat.</td>
           <td>Primary target. About 6 pages. Last year the review showed author names, which matches a public GitHub repo. Accepted papers go to the ACM Digital Library. The 2027 call is not posted yet. Last edition’s deadline was 15 February 2026. EuroSys workshops are in person only.</td>
         </tr>
@@ -250,6 +401,11 @@
         </tr>
       </tbody>
     </table>
+    <aside class="review-note badge-fix section-note" data-review="4" aria-label="Review note: FIX — venue and rules">
+      <span class="badge">Fix</span>
+      <p>Posting to arXiv in the first week of February before checking the 2027 EuroMLSys CFP risks an anonymity violation if EuroMLSys flips to double-blind in 2027. Also, arXiv endorsement can take time if the first person asked doesn’t meet recent-paper eligibility.</p>
+      <p class="suggested"><strong>Suggested edit</strong> Move “ask an arXiv endorser” to early January, and gate the arXiv upload on verifying the EuroMLSys 2027 CFP’s double-blind / arXiv policy first. Add a quick check of employer IP/outside-projects policy before publishing developer-tools research as Independent.</p>
+    </aside>
     <p class="note">Skip the MSR 2027 industry track. It closes 18 December 2026, it is a one-page talk about git and CI data, and it is the wrong problem.</p>
   </section>
 
@@ -264,7 +420,14 @@
     <ul class="plain">
       <li>An issue that picks the formalism and one domain small enough to finish. A slice of policy or a handful of physical constraints. Not “all of law.”</li>
       <li>The four modules in the PRD: store, reasoner, inviolable constraints, and a language edge that is checked before it can change an answer.</li>
-      <li>A baseline that is allowed to guess: the same questions asked of a model with no store.</li>
+      <li>
+        <mark class="review-hl hl-neeti" id="hl-neeti-baseline">A baseline that is allowed to guess: the same questions asked of a model with no store.</mark>
+        <aside class="review-note badge-baseline" data-review="6" aria-label="Review note: MISSING BASELINE">
+          <span class="badge">Missing baseline</span>
+          <p>An unconstrained model with no store will read as a weak strawman to 2027 reviewers.</p>
+          <p class="suggested"><strong>Suggested edit</strong> Add a stronger baseline—standard RAG with written rules in the prompt, or an LLM verifier/guardrail—so Neeti’s replayable formal derivation is compared against what practitioners actually deploy.</p>
+        </aside>
+      </li>
       <li>A count: violations the baseline makes, violations Neeti rejects, and questions both correctly leave as unknown.</li>
     </ul>
     <h3>When it can be submitted</h3>
@@ -281,11 +444,18 @@
     <h3>The first artifact, not a paper</h3>
     <ul class="plain">
       <li>A weight ledger: first write names an author, a later update appends, a rewrite of an earlier entry fails, a reader can list the chain.</li>
-      <li>One browser or phone step that returns a training result a coordinator can accept or reject.</li>
+      <li>
+        <mark class="review-hl hl-telivi" id="hl-telivi-step">One browser or phone step that returns a training result a coordinator can accept or reject.</mark>
+        <aside class="review-note badge-thought" data-review="7" aria-label="Review note: NEEDS THOUGHT">
+          <span class="badge">Needs thought</span>
+          <p>Cheaply verifying a decentralized gradient/training step without redoing the work is a notoriously hard open systems/security problem (see Proof-of-Learning literature). Squeezing three papers into one year alongside a full-time job risks diluting Daari and Neeti.</p>
+          <p class="suggested"><strong>Suggested edit</strong> Cite Proof-of-Learning / verifiable training work as a prerequisite in the open decisions, and explicitly mark Telivi as a <strong>2028 stretch target</strong> unless Daari and Neeti both finish ahead of schedule.</p>
+        </aside>
+      </li>
       <li>A measurement of that check: time added, bad updates caught, and what happens when a result fails verification. Stake does not move on a failed check.</li>
     </ul>
     <h3>When it can be submitted</h3>
-    <p>Not in 2027’s winter calls. If the ledger and one verified step exist by late 2027, the paper is a short systems note on authorship and verification cost. The venue is a distributed-systems or decentralized-ML workshop, chosen from the call that is actually open then. Do not write a position paper from the PRD in the meantime.</p>
+    <p>Not in 2027’s winter calls. If the ledger and one verified step exist by <mark class="review-hl hl-telivi" id="hl-telivi-late">late 2027</mark>, the paper is a short systems note on authorship and verification cost. The venue is a distributed-systems or decentralized-ML workshop, chosen from the call that is actually open then. Do not write a position paper from the PRD in the meantime.</p>
   </section>
 
   <section id="calendar">
@@ -300,9 +470,9 @@
           <td>Do not start a draft. The open decisions stay open until an issue picks them.</td>
         </tr>
         <tr>
-          <td class="when">18–31 Jan</td>
-          <td>Six pages. Cite FrugalGPT, RouteLLM, and plan caching. Include the failures.</td>
-          <td>Start the store and the reasoner only after that issue exists.</td>
+          <td class="when"><mark class="review-hl hl-cal" id="hl-cal-jan">18–31 Jan</mark></td>
+          <td><mark class="review-hl hl-cal">Six pages. Cite FrugalGPT, RouteLLM, and plan caching. Include the failures.</mark></td>
+          <td><mark class="review-hl hl-cal">Start the store and the reasoner only after that issue exists.</mark></td>
           <td>Still no draft.</td>
         </tr>
         <tr>
@@ -324,13 +494,18 @@
           <td>Weight ledger and one verifiable step, if you have time after Neeti.</td>
         </tr>
         <tr>
-          <td class="when">Late 2027</td>
+          <td class="when"><mark class="review-hl hl-telivi">Late 2027</mark></td>
           <td>Only if the workshop numbers are strong enough to grow into MLSys 2028.</td>
           <td>Submit the slice paper to the workshop you picked.</td>
           <td>A short note, and only if the ledger measurement exists.</td>
         </tr>
       </tbody>
     </table>
+    <aside class="review-note badge-edit section-note" data-review="5" aria-label="Review note: SUGGESTED EDIT — calendar">
+      <span class="badge">Suggested edit</span>
+      <p>Starting Neeti’s store and reasoner during the exact two weeks reserved for drafting a 6-page EuroMLSys paper from scratch will split focus during the hardest writing crunch, especially after a holiday-compressed Jan 17 data deadline.</p>
+      <p class="suggested"><strong>Suggested edit</strong> Pause Neeti completely until the Daari PDF is submitted (mid-Feb); move Neeti’s formalism issue and initial build to late February / March.</p>
+    </aside>
     <p class="note">Dates marked “expected” are from the previous year’s call or from EuroSys listing the workshop, not from a 2027 paper deadline page. Check the official call the week you submit.</p>
   </section>
 
@@ -349,7 +524,7 @@
 
   <section id="checks">
     <h2>Checklist</h2>
-    <p class="note">Ticks stay in this browser.</p>
+    <p class="note">Ticks stay in this browser. Suggested additions from review appear only while review mode is on.</p>
     <h3 class="s-daari">Daari</h3>
     <label class="step"><input type="checkbox" data-id="d1"><span>Ask one arXiv endorser. Do this in January, before the draft is frozen.</span></label>
     <label class="step"><input type="checkbox" data-id="d2"><span>Freeze the claim: false-hit rate, shadow on versus off, dollars.</span></label>
@@ -358,6 +533,10 @@
     <label class="step"><input type="checkbox" data-id="d5"><span>Draft six pages with the prior-work citations in the first two pages.</span></label>
     <label class="step"><input type="checkbox" data-id="d6"><span>Post on arXiv as Independent.</span></label>
     <label class="step"><input type="checkbox" data-id="d7"><span>Submit to one workshop after its 2027 call is actually posted.</span></label>
+    <label class="step suggested" data-review="8"><input type="checkbox" data-id="d-s1"><span><span class="suggest-tag">Suggested</span> Define the false-hit labeling protocol (executable suite or stratified 200–300 audit + frontier judge + inter-rater agreement) before collecting the trace.</span></label>
+    <label class="step suggested" data-review="8"><input type="checkbox" data-id="d-s2"><span><span class="suggest-tag">Suggested</span> Restrict trace collection to public repos; define the cache unit and retry deduplication in the claim.</span></label>
+    <label class="step suggested" data-review="8"><input type="checkbox" data-id="d-s3"><span><span class="suggest-tag">Suggested</span> Add a tuned static-threshold baseline and report local compute/latency overhead beside dollar savings.</span></label>
+    <label class="step suggested" data-review="8"><input type="checkbox" data-id="d-s4"><span><span class="suggest-tag">Suggested</span> Verify EuroMLSys 2027’s double-blind / arXiv policy before uploading the preprint; check employer IP/outside-projects rules for Independent affiliation.</span></label>
     <h3 class="s-neeti">Neeti</h3>
     <label class="step"><input type="checkbox" data-id="n1"><span>Open an issue that names the formalism and the domain.</span></label>
     <label class="step"><input type="checkbox" data-id="n2"><span>Write the inviolable rules for that domain, and only those.</span></label>
@@ -391,6 +570,28 @@
       box.parentElement.classList.toggle("done", box.checked);
       localStorage.setItem(key, JSON.stringify(saved));
     });
+  });
+
+  const reviewKey = "paper-roadmap-reviews-v1";
+  const reviewToggle = document.getElementById("review-toggle");
+  const openNotes = new Set(
+    [...document.querySelectorAll("[data-review]")].map((el) => el.dataset.review)
+  ).size;
+  const countEl = document.getElementById("review-count");
+  countEl.textContent = openNotes + " open notes";
+
+  function setReviews(on) {
+    document.body.classList.toggle("reviews-on", on);
+    reviewToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    reviewToggle.textContent = on ? "Hide review" : "Show review";
+    localStorage.setItem(reviewKey, on ? "on" : "off");
+  }
+
+  const stored = localStorage.getItem(reviewKey);
+  setReviews(stored !== "off");
+
+  reviewToggle.addEventListener("click", () => {
+    setReviews(!document.body.classList.contains("reviews-on"));
   });
 </script>
 </body>
