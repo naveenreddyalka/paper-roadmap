@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three papers, one year — Daari, Neeti, Telivi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe6;
+    --paper-2: #e7e1d4;
+    --ink: #1c1915;
+    --muted: #5e584e;
+    --line: #cfc6b6;
+    --daari: #8c2f16;
+    --neeti: #1a3654;
+    --telivi: #3c4c22;
+    --ok: #2c4a32;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(140, 47, 22, 0.06), transparent 50%),
+      var(--paper);
+    color: var(--ink);
+    font-family: Literata, "Iowan Old Style", Palatino, serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 28px 96px; }
+  header.mast {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 22px 0 18px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+  }
+  h1 em { font-style: italic; font-weight: 500; }
+  .lede { font-size: 21px; max-width: 42rem; margin: 0; }
+  nav.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 22px 0 8px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  nav.jump a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav.jump a:hover { border-bottom-color: var(--ink); }
+  .order {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 18px;
+    padding: 18px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .order strong { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 22px; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    margin: 48px 0 8px;
+  }
+  h3 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 560;
+    font-size: 22px;
+    margin: 22px 0 6px;
+  }
+  .telugu {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .status {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    margin-left: 8px;
+    vertical-align: 4px;
+  }
+  .s-daari { color: var(--daari); }
+  .s-neeti { color: var(--neeti); }
+  .s-telivi { color: var(--telivi); }
+  .claim {
+    background: var(--paper-2);
+    padding: 14px 16px;
+    margin: 12px 0 16px;
+    border-left: 3px solid var(--ink);
+  }
+  .claim p { margin: 0; }
+  ul.plain { padding-left: 1.1rem; }
+  ul.plain li { margin: 6px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    margin: 12px 0 8px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .when {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  label.step {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  label.step input { margin-top: 6px; accent-color: var(--ink); }
+  label.step.done span { color: var(--muted); text-decoration: line-through; }
+  .note {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  footer.colophon {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  @media (max-width: 700px) {
+    .order { grid-template-columns: 1fr; gap: 4px; }
+    .when { white-space: normal; }
+  }
+  @media print {
+    body { background: white; }
+    nav.jump { display: none; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="kicker">Naveen Reddy Alka · 16 December 2026 · working plan</p>
+    <h1>Three papers, <em>one year.</em></h1>
+    <p class="lede">Daari can be a paper this winter. Neeti and Telivi cannot. They are still definitions, and a definition is not a result. Write Daari first. Build a slice of Neeti next. Leave Telivi until a device can prove it did the work.</p>
+    <nav class="jump">
+      <a href="#order">Order</a>
+      <a href="#daari">Daari</a>
+      <a href="#neeti">Neeti</a>
+      <a href="#telivi">Telivi</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#rules">Rules</a>
+      <a href="#checks">Checklist</a>
+    </nav>
+  </header>
+
+  <section id="order" class="order">
+    <div class="telugu">The sequence</div>
+    <div>
+      <strong>One archival submission at a time.</strong>
+      <p style="margin: 8px 0 0">Post the preprint on arXiv, then send that same PDF to one workshop that publishes proceedings. Sending it to two proceedings at once is a dual submission. arXiv itself is allowed alongside the workshop.</p>
+    </div>
+  </section>
+
+  <section id="daari">
+    <h2>Daari <span class="status s-daari">Code shipped · study not run</span></h2>
+    <p class="telugu">Path · local-first router · v1.4.0</p>
+    <div class="claim">
+      <p>On real coding-agent traffic, how often does the semantic cache serve a wrong answer, and does the shadow check cut those bad hits without giving the savings back?</p>
+    </div>
+    <p>The product is not the paper. FrugalGPT, RouteLLM, and the 2025 plan-caching paper already own “cheap model first” and “semantic cache can be wrong on agents.” The current bench is 20 prompts on one laptop and about $0.03 of avoided spend. That stays in the README.</p>
+    <h3>What has to exist before a sentence of the paper</h3>
+    <ul class="plain">
+      <li>A trace of coding-agent turns, in the thousands, from Cursor or Claude Code through Daari. Not the golden-prompt list.</li>
+      <li>False-hit rate beside hit rate, per category.</li>
+      <li>The same traffic with the shadow loop off and on. Shadow loop means: after a cache hit, sometimes run the local model in the background, and raise the similarity bar when the answers disagree.</li>
+      <li>Dollars, counted against “serve every cache hit” and against “send everything to the frontier.”</li>
+      <li>The cases where the loop fails. A paper that only shows the win will be rejected.</li>
+    </ul>
+    <h3>Where it goes</h3>
+    <table>
+      <thead><tr><th>Place</th><th>When</th><th>Fit</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://arxiv.org/">arXiv</a> <span class="note">cs.LG or cs.SE</span></td>
+          <td class="when">First week of February 2027</td>
+          <td>The preprint. Needs an endorser. Affiliation: Independent. Daari is your project, so Credit Karma stays off the byline unless you decide otherwise.</td>
+        </tr>
+        <tr>
+          <td><a href="https://euromlsys.eu/">EuroMLSys 2027</a></td>
+          <td class="when">Deadline expected early February. Workshop 19 April 2027, Rabat.</td>
+          <td>Primary target. About 6 pages. Last year the review showed author names, which matches a public GitHub repo. Accepted papers go to the ACM Digital Library. The 2027 call is not posted yet. Last edition’s deadline was 15 February 2026. EuroSys workshops are in person only.</td>
+        </tr>
+        <tr>
+          <td>FSE workshop, Agent Engineering Economics</td>
+          <td class="when">Suggested 11 February 2027. Shenzhen, 12–13 July 2027.</td>
+          <td>The other door, if you want the paper framed as the cost of a wrong cache hit. Confirm that workshop’s own call before treating 11 February as its date. Pick this or EuroMLSys, not both.</td>
+        </tr>
+        <tr>
+          <td><a href="https://mlsys.org/2027/calls/papers">MLSys 2027</a></td>
+          <td class="when">Closed 30 October 2026. Conference 21–25 June, Bellevue.</td>
+          <td>The home conference, already shut. The industrial track also wants a large system running in production at a company. Daari does not qualify. Revisit MLSys only in the 2028 cycle, after this workshop paper has numbers.</td>
+        </tr>
+        <tr>
+          <td><a href="https://joss.readthedocs.io/en/latest/submitting.html">JOSS</a></td>
+          <td class="when">Any time, after someone else uses it or the benchmark is reproducible.</td>
+          <td>A second, short paper about the software. Their rules say it must not be the research result.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Skip the MSR 2027 industry track. It closes 18 December 2026, it is a one-page talk about git and CI data, and it is the wrong problem.</p>
+  </section>
+
+  <section id="neeti">
+    <h2>Neeti <span class="status s-neeti">Definition only · no code</span></h2>
+    <p class="telugu">Ethics · facts and rules a person can recompute</p>
+    <div class="claim">
+      <p>On one small domain, an unconstrained model violates a written rule, and Neeti refuses that derivation. Every accepted answer can be replayed by hand from the facts it cites. Unknown stays unknown.</p>
+    </div>
+    <p>The idea is crowded: Datalog, answer-set programming, Prolog, knowledge graphs, theorem provers, retrieval with citations, and guardrails that sit beside a model. A position paper from the PRD will read as a survey introduction. The PRD also leaves the formalism undecided, and it says not to invent that choice in code until an issue names it.</p>
+    <h3>Build this before any venue</h3>
+    <ul class="plain">
+      <li>An issue that picks the formalism and one domain small enough to finish. A slice of policy or a handful of physical constraints. Not “all of law.”</li>
+      <li>The four modules in the PRD: store, reasoner, inviolable constraints, and a language edge that is checked before it can change an answer.</li>
+      <li>A baseline that is allowed to guess: the same questions asked of a model with no store.</li>
+      <li>A count: violations the baseline makes, violations Neeti rejects, and questions both correctly leave as unknown.</li>
+    </ul>
+    <h3>When it can be submitted</h3>
+    <p>Not in the February window. That window belongs to Daari. Once the slice runs, look for a neurosymbolic or knowledge-representation workshop in the second half of 2027. Name the venue then, from its real call, the same way EuroMLSys was named for Daari.</p>
+  </section>
+
+  <section id="telivi">
+    <h2>Telivi <span class="status s-telivi">Definition only · no training code</span></h2>
+    <p class="telugu">Intelligence · a model people train on devices they lend</p>
+    <div class="claim">
+      <p>There is no paper claim yet. The PRD still has open decisions that the contribution would have to be: how a person is identified, how a device proves it did the training step, and what the model even is.</p>
+    </div>
+    <p>Volunteer compute, federated training, and distributed inference already exist (Petals, DiLoCo, folding-style volunteer systems, and several crypto-training projects). Telivi’s own line is narrower: a stake is a share of the model, not a coin, and each weight keeps an append-only chain of who changed it. That line is not measurable until the weight ledger and a checkable training step exist.</p>
+    <h3>The first artifact, not a paper</h3>
+    <ul class="plain">
+      <li>A weight ledger: first write names an author, a later update appends, a rewrite of an earlier entry fails, a reader can list the chain.</li>
+      <li>One browser or phone step that returns a training result a coordinator can accept or reject.</li>
+      <li>A measurement of that check: time added, bad updates caught, and what happens when a result fails verification. Stake does not move on a failed check.</li>
+    </ul>
+    <h3>When it can be submitted</h3>
+    <p>Not in 2027’s winter calls. If the ledger and one verified step exist by late 2027, the paper is a short systems note on authorship and verification cost. The venue is a distributed-systems or decentralized-ML workshop, chosen from the call that is actually open then. Do not write a position paper from the PRD in the meantime.</p>
+  </section>
+
+  <section id="calendar">
+    <h2>Calendar</h2>
+    <table>
+      <thead><tr><th>When</th><th>Daari</th><th>Neeti</th><th>Telivi</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="when">Now – 17 Jan 2027</td>
+          <td>Freeze the claim. Collect the trace. Run shadow-on and shadow-off.</td>
+          <td>Write the issue that chooses a formalism and a domain. No paper draft.</td>
+          <td>Do not start a draft. The open decisions stay open until an issue picks them.</td>
+        </tr>
+        <tr>
+          <td class="when">18–31 Jan</td>
+          <td>Six pages. Cite FrugalGPT, RouteLLM, and plan caching. Include the failures.</td>
+          <td>Start the store and the reasoner only after that issue exists.</td>
+          <td>Still no draft.</td>
+        </tr>
+        <tr>
+          <td class="when">1–15 Feb</td>
+          <td>arXiv. Then EuroMLSys if the call is open. One workshop only.</td>
+          <td>Keep building the slice.</td>
+          <td>Still no draft.</td>
+        </tr>
+        <tr>
+          <td class="when">19 Apr</td>
+          <td>Rabat, if accepted. In person.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="when">Apr – Aug</td>
+          <td>JOSS only if the benchmark is reproducible or someone else is running it.</td>
+          <td>Baseline versus Neeti on the slice. Then pick a real workshop call.</td>
+          <td>Weight ledger and one verifiable step, if you have time after Neeti.</td>
+        </tr>
+        <tr>
+          <td class="when">Late 2027</td>
+          <td>Only if the workshop numbers are strong enough to grow into MLSys 2028.</td>
+          <td>Submit the slice paper to the workshop you picked.</td>
+          <td>A short note, and only if the ledger measurement exists.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Dates marked “expected” are from the previous year’s call or from EuroSys listing the workshop, not from a 2027 paper deadline page. Check the official call the week you submit.</p>
+  </section>
+
+  <section id="rules">
+    <h2>Rules for all three</h2>
+    <ul class="plain">
+      <li>The claim is one measured result. “We built an open-source system” is a README.</li>
+      <li>Affiliation on the PDF is Independent, unless you explicitly want an employer named. These repos are personal.</li>
+      <li>arXiv, since January 2026, does not treat a company email as enough for a first-time author. You need an endorser who already publishes in that category. Ask one person, with the PDF, not a blast.</li>
+      <li>Your name is already on the public repositories. Prefer workshops that review with author names visible. A double-blind conference will not stay anonymous.</li>
+      <li>Apache 2.0 means the code can be used, and it already includes a patent grant. These are papers, not filings.</li>
+      <li>An accepted workshop paper has to be presented by an author, in the room. Rabat in April or Shenzhen in July is a trip. Do not accept two of those in one season unless you mean to go to both.</li>
+      <li>Prior work gets named in the paper. Hiding FrugalGPT, RouteLLM, or the neurosymbolic literature is how a short paper gets rejected.</li>
+    </ul>
+  </section>
+
+  <section id="checks">
+    <h2>Checklist</h2>
+    <p class="note">Ticks stay in this browser.</p>
+    <h3 class="s-daari">Daari</h3>
+    <label class="step"><input type="checkbox" data-id="d1"><span>Ask one arXiv endorser. Do this in January, before the draft is frozen.</span></label>
+    <label class="step"><input type="checkbox" data-id="d2"><span>Freeze the claim: false-hit rate, shadow on versus off, dollars.</span></label>
+    <label class="step"><input type="checkbox" data-id="d3"><span>Collect a coding-agent trace in the thousands of turns.</span></label>
+    <label class="step"><input type="checkbox" data-id="d4"><span>Run the ablation and write down where the shadow loop hurts.</span></label>
+    <label class="step"><input type="checkbox" data-id="d5"><span>Draft six pages with the prior-work citations in the first two pages.</span></label>
+    <label class="step"><input type="checkbox" data-id="d6"><span>Post on arXiv as Independent.</span></label>
+    <label class="step"><input type="checkbox" data-id="d7"><span>Submit to one workshop after its 2027 call is actually posted.</span></label>
+    <h3 class="s-neeti">Neeti</h3>
+    <label class="step"><input type="checkbox" data-id="n1"><span>Open an issue that names the formalism and the domain.</span></label>
+    <label class="step"><input type="checkbox" data-id="n2"><span>Write the inviolable rules for that domain, and only those.</span></label>
+    <label class="step"><input type="checkbox" data-id="n3"><span>Reasoner returns a derivation or unknown, and a person can replay it.</span></label>
+    <label class="step"><input type="checkbox" data-id="n4"><span>Count baseline violations against Neeti rejections on the same questions.</span></label>
+    <label class="step"><input type="checkbox" data-id="n5"><span>Pick a workshop from a call that exists after those numbers exist.</span></label>
+    <h3 class="s-telivi">Telivi</h3>
+    <label class="step"><input type="checkbox" data-id="t1"><span>Leave the paper unwritten through the February deadlines.</span></label>
+    <label class="step"><input type="checkbox" data-id="t2"><span>Weight ledger: append works, rewrite fails, chain is readable.</span></label>
+    <label class="step"><input type="checkbox" data-id="t3"><span>One device step the coordinator can accept or reject.</span></label>
+    <label class="step"><input type="checkbox" data-id="t4"><span>Measure the check: time, bad updates caught, stake unchanged on failure.</span></label>
+  </section>
+
+  <footer class="colophon">
+    Prepared 16 December 2026 from the Daari, Neeti, and Telivi repositories and from the venue pages checked that day.
+    EuroMLSys 2027 is listed on the EuroSys 2027 workshop page. Its paper deadline was not posted.
+    MLSys 2027 submissions closed 30 October 2026.
+    This file is a plan. It is not a submission.
+  </footer>
+</div>
+<script>
+  const key = "paper-roadmap-checks-v1";
+  const saved = JSON.parse(localStorage.getItem(key) || "{}");
+  document.querySelectorAll("label.step input").forEach((box) => {
+    if (saved[box.dataset.id]) {
+      box.checked = true;
+      box.parentElement.classList.add("done");
+    }
+    box.addEventListener("change", () => {
+      saved[box.dataset.id] = box.checked;
+      box.parentElement.classList.toggle("done", box.checked);
+      localStorage.setItem(key, JSON.stringify(saved));
+    });
+  });
+</script>
+</body>
+</html>
